@@ -164,74 +164,6 @@ summary{padding:12px 14px;cursor:pointer;font-weight:500}
 .bench .tmr{background:var(--p2)}
 .bench .fix input{background:var(--p2);border-color:var(--line)}
 .empty{color:var(--mute);padding:30px;text-align:center;border:1.5px dashed var(--line);border-radius:12px}
-/* ---- grow room 3D: cały ekran to rzut stołów ---- */
-.rc img{width:76px;height:76px;margin:-6px 0 -4px;filter:drop-shadow(0 4px 6px #0008)}
-#stage[hidden]{display:none}
-.dhead{display:none}
-body.has3d main{padding:0}
-body.has3d #stage{width:100vw;margin-left:calc(50% - 50vw)}
-body.has3d .paltop,body.has3d #rooms .room:not(.cur),body.has3d #rooms .tables,body.has3d #rooms .sec{display:none}
-.cvwrap{position:relative;overflow:hidden;background:#0c0910}
-#cv3d{display:block;width:100%;height:560px;touch-action:manipulation}
-#hud3d{position:absolute;inset:0;pointer-events:none}
-.ov{position:absolute;top:12px;display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap;z-index:2}
-.ov.tl{left:16px;right:250px}.ov.tr{right:16px;justify-content:flex-end}
-.ov .btn{background:#151019e6;border-color:#ffffff2a;color:var(--ink);backdrop-filter:blur(6px)}
-.ov .btn.gold{background:var(--gold);border-color:var(--gold);color:#2a2000}
-.tabs3d{display:flex;gap:6px;flex-wrap:wrap}
-.tabs3d button{background:#151019e6;border:1px solid #ffffff22;border-radius:9px;padding:6px 12px;min-height:36px;font:italic 700 17px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--mute);backdrop-filter:blur(6px)}
-.tabs3d button.on{color:var(--ink);border-color:var(--gold);background:#2a2110e6}
-#back3d{display:none}
-#stage.zoom #back3d{display:inline-flex;align-items:center}
-#stage.zoom .tabs3d,#stage.zoom #harvestAll3d{display:none}
-.lab3{position:absolute;transform:translate(-50%,6px);pointer-events:auto;display:flex;align-items:center;gap:7px;padding:5px 9px 6px 10px;border-radius:10px;cursor:pointer;
-  background:linear-gradient(180deg,#1b1524f0,#120e19f0);border:1px solid #ffffff22;box-shadow:0 6px 18px #0009,inset 0 1px 0 #ffffff14;font:600 12px Inter,sans-serif;color:#efe9f6;white-space:nowrap}
-.lab3:hover{border-color:var(--gold)}
-.lab3 b{font:italic 700 15px/1 "Barlow Condensed",sans-serif;text-transform:uppercase}
-.lab3 .t{font:700 13px/1 "JetBrains Mono",monospace}
-.lab3 .bar{position:absolute;left:9px;right:9px;bottom:2px;height:2px;border-radius:2px;background:#ffffff1c;overflow:hidden}
-.lab3 .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffb938,#ffd86b)}
-.lab3 .bs{display:flex;gap:3px}
-.lab3 .bs i{width:17px;height:17px;border-radius:5px;display:grid;place-items:center;background:#ffffff10;color:#ffffff45}
-.lab3 .bs i.on{background:#ffcd4a26;color:#ffcd4a}
-.lab3 svg{width:11px;height:11px}
-.lab3.ready{background:linear-gradient(180deg,#46e083,#2fbf68);color:#08240f;border-color:#9dffc4;box-shadow:0 0 0 3px #5ee68e33,0 0 22px #5ee68e88;animation:pulse 1.6s ease-in-out infinite}
-.lab3.ready .bs i{background:#0002;color:#0f3a1d70}.lab3.ready .bs i.on{color:#08240f;background:#ffffff40}
-.lab3.empty{opacity:.8}
-.lab3.add{background:#ffcd4a1a;border:1.5px dashed #ffcd4a;color:#ffcd4a;transform:translate(-50%,-50%)}
-/* pasek krzaków do sadzenia */
-.brushbar{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:2;max-width:calc(100% - 24px)}
-.brushbar .rar{display:flex;gap:8px;padding:8px;border-radius:16px;background:#0f0b15d9;border:1px solid #ffffff1f;backdrop-filter:blur(8px);box-shadow:0 12px 34px #000a}
-.brushbar .rc{width:92px;padding:4px 4px 6px;gap:0;border-radius:11px}
-.brushbar .rc img{width:58px;height:58px;margin:-2px 0 -4px}
-.brushbar .rc svg{width:48px;height:48px;margin:3px 0 3px}
-.brushbar .rc b{font-size:13px}
-.brushbar .rc span:not(.cnt){display:none}
-.brushbar .rc .cnt{margin-top:3px;font-size:12px;padding:1px 9px}
-.brushbar .rc.sel::after{content:"";top:5px;right:5px;width:9px;height:9px;padding:0;background:var(--gold);box-shadow:0 0 8px var(--gold)}
-/* panel stołu w zbliżeniu */
-#panel3d{position:absolute;right:16px;top:60px;width:300px;max-width:calc(100% - 32px);z-index:2}
-#panel3d:empty{display:none}
-#panel3d .tb{background:#151019eb;border-color:#ffffff26;backdrop-filter:blur(8px);box-shadow:0 12px 30px #000a}
-#panel3d .tb.ready{border-color:var(--green)}
-#panel3d .pots{display:none}
-#panel3d .tbar,#panel3d .tmr,#panel3d .bst,#panel3d .fix input,#panel3d .fix button{border-color:#ffffff22}
-#panel3d .tmr,#panel3d .bst{background:#0c0910}
-/* statystyki w wysuwanym panelu */
-body.has3d #statsDrawer{position:fixed;top:0;right:0;bottom:0;width:min(600px,100vw);overflow:auto;background:var(--bg);border-left:1px solid var(--line);box-shadow:-24px 0 60px #000b;padding:16px 18px 40px;z-index:40;transform:translateX(105%);visibility:hidden;transition:transform .25s ease,visibility .25s}
-body.has3d.stats #statsDrawer{transform:none;visibility:visible}
-body.has3d .dhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-body.has3d .dhead h2{font-size:30px}
-body.has3d #statsDrawer .cols{grid-template-columns:minmax(0,1fr)}
-body.has3d #statsDrawer .side{position:static;order:-1}
-@media(max-width:700px){
-  body.has3d .hd{padding:10px 0 8px;gap:10px}body.has3d .hd p{display:none}body.has3d .logo{width:34px;height:34px}
-  body.has3d h1{font-size:26px}body.has3d .big b{font-size:20px}body.has3d .big span{font-size:10px}body.has3d nav a{font-size:18px;padding:6px 10px 8px}
-  .ov{top:10px}.ov.tl{left:10px;right:118px}.ov.tr{right:10px}#harvestAll3d{display:none}
-  .tabs3d{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs3d button{flex:none;font-size:15px;padding:5px 10px;min-height:34px}
-  .lab3{gap:5px;padding:4px 7px 5px}.lab3 b{font-size:13px}.lab3 .t{font-size:12px}.lab3 .bs{display:none}
-  #panel3d{top:56px;left:10px;right:10px;width:auto}#panel3d .fix{display:none}#panel3d .tb{gap:6px;padding:6px}
-  .brushbar{bottom:10px}.brushbar .rar{gap:6px;padding:6px}.brushbar .rc{width:68px}.brushbar .rc img{width:44px;height:44px}.brushbar .rc b{font-size:11px}}
 @keyframes pulse{50%{opacity:.6}}
 .ready .clk{animation:pulse 1.6s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.ready .clk{animation:none}.ring .pr{transition:none}}
@@ -258,23 +190,11 @@ body.has3d #statsDrawer .side{position:static;order:-1}
 
 <main class="wrap">
   <section class="view" id="v-uprawy">
-    <div id="stage" hidden>
-      <div class="cvwrap">
-        <canvas id="cv3d" aria-label="Grow room w 3D"></canvas>
-        <div id="hud3d"></div>
-        <div class="ov tl"><div class="tabs3d" id="roomTabs"></div><button type="button" class="btn sm" id="back3d">← Cały room</button></div>
-        <div class="ov tr"><button type="button" class="btn sm" id="harvestAll3d">Zebrane wszystkie</button><button type="button" class="btn sm gold" id="statsBtn">Statystyki</button></div>
-        <div id="panel3d"></div>
-        <div class="brushbar" id="brushbar"></div>
-      </div>
-    </div>
-    <div id="statsDrawer">
-    <div class="dhead"><h2>Statystyki</h2><button type="button" class="btn sm" id="statsClose" aria-label="Zamknij">✕</button></div>
     <div class="cols">
       <div>
-        <div class="sec first paltop"><h2>Twoje krzaki <small>wybierz i klikaj doniczki</small></h2></div>
+        <div class="sec first"><h2>Twoje krzaki <small>wybierz i klikaj doniczki</small></h2></div>
         <div class="rar" id="rar"></div>
-        <p class="hint paltop">Wybrana rzadkość to pędzel. Klik w doniczkę sadzi ten krzak, klik w taki sam krzak opróżnia doniczkę.</p>
+        <p class="hint">Wybrana rzadkość to pędzel. Klik w doniczkę sadzi ten krzak, klik w taki sam krzak opróżnia doniczkę.</p>
         <div id="rooms"></div>
         <button class="btn" id="addRoom">+ Dodaj grow room</button>
         <div class="sec"><h2>Na każdy stół <small>albo ikonami pod jednym stołem</small></h2></div>
@@ -300,8 +220,7 @@ body.has3d #statsDrawer .side{position:static;order:-1}
         </details>
       </aside>
     </div>
-    <p class="note" id="noteGrow">Czas wzrostu to 60 min dla każdej rzadkości. Boostery sumują się: 60 × (1 − suma). Wiatrak +12%, pompa wody +14%, lampa UV +24%, wszystkie trzy dają 30 min (zmierzone w grze, inne kombinacje wyliczone z tej reguły). Ceny worków bez bonusów sprzedaży: zielony $4k, fioletowy $6k, złoty $8k, krzak daje 2–4 worki. Koszty: grow room $100k + $150k research, stół $40k + $30k research, wiatrak $25k + $100k research, pompa $70k + $200k, UV $250k + $500k. Dane: <a href="https://robruncompanion.com/calculators/grow-room/">robruncompanion.com</a>.</p>
-    </div>
+    <p class="note">Czas wzrostu to 60 min dla każdej rzadkości. Boostery sumują się: 60 × (1 − suma). Wiatrak +12%, pompa wody +14%, lampa UV +24%, wszystkie trzy dają 30 min (zmierzone w grze, inne kombinacje wyliczone z tej reguły). Ceny worków bez bonusów sprzedaży: zielony $4k, fioletowy $6k, złoty $8k, krzak daje 2–4 worki. Koszty: grow room $100k + $150k research, stół $40k + $30k research, wiatrak $25k + $100k research, pompa $70k + $200k, UV $250k + $500k. Dane: <a href="https://robruncompanion.com/calculators/grow-room/">robruncompanion.com</a>.</p>
   </section>
 
   <section class="view" id="v-cargo" hidden>
@@ -374,8 +293,7 @@ function cost(){let c=0;const used={};let n=0;
 
 function renderRar(){
   const cnt={u:0,e:0,l:0};allT().forEach(t=>t.slots.forEach(s=>{if(s)cnt[s]++}));
-  const ico=r=>RR.icons&&RR.icons[r]?`<img src="${RR.icons[r]}" alt="">`:bush(r,1);
-  $('rar').innerHTML=['u','e','l'].map(r=>`<button class="rc ${r} ${S.brush===r?'sel':''}" data-a="brush" data-v="${r}" aria-pressed="${S.brush===r}">${ico(r)}<b>${RN[r]}</b><span>${short(PRICE[r])} za worek</span><span class="cnt">${cnt[r]}</span></button>`).join('')+
+  $('rar').innerHTML=['u','e','l'].map(r=>`<button class="rc ${r} ${S.brush===r?'sel':''}" data-a="brush" data-v="${r}" aria-pressed="${S.brush===r}">${bush(r,1)}<b>${RN[r]}</b><span>${short(PRICE[r])} za worek</span><span class="cnt">${cnt[r]}</span></button>`).join('')+
    `<button class="rc x ${S.brush===''?'sel':''}" data-a="brush" data-v="" aria-pressed="${S.brush===''}">${bush('',0)}<b>Pusta</b><span>wyrywa krzak</span><span class="cnt">${allT().length*6-cnt.u-cnt.e-cnt.l}</span></button>`;
 }
 const ring=`<div class="ring"><svg viewBox="0 0 52 52"><circle class="tr" cx="26" cy="26" r="21" fill="none" stroke-width="6"/><circle class="pr" cx="26" cy="26" r="21" fill="none" stroke-width="6" stroke-linecap="round" stroke-dasharray="131.95" stroke-dashoffset="131.95" data-prog/></svg></div>`;
@@ -388,10 +306,9 @@ function tableHTML(t,i,r){
     <div class="fix">Zostało <input type="number" min="0" max="60" step="1" data-a="fixMin" aria-label="Minuty do końca"> min <button data-a="fix">ustaw</button><button data-a="stop">stop</button></div>
   </div>`}
 function renderRooms(){
-  const cur=S.rooms.find(r=>r.id===S.curRoom)||S.rooms[0];
   $('rooms').innerHTML=S.rooms.map(r=>{
     let h=[0,0],d=[0,0],b=0;r.tables.forEach(t=>{const s=tStats(t);b+=s.bushes;for(const k of[0,1]){h[k]+=s.hour[k];d[k]+=s.day[k]}});
-    return `<div class="room ${r===cur?'cur':''}" data-r="${r.id}">
+    return `<div class="room" data-r="${r.id}">
       <div class="sec"><h2>Grow tables</h2></div>
       <div class="rhead"><input type="text" id="rn-${r.id}" data-a="rname" value="${esc(r.name)}" aria-label="Nazwa grow roomu"><span class="sp"></span>
         <button class="btn sm" data-a="harvestAll">Zebrane wszystkie</button>
@@ -431,13 +348,7 @@ function renderSide(){
     <div class="tile"><span>Zwrot po</span><b>${pb(0)===pb(1)?pbt(0):pbt(1)+' – '+pbt(0)}</b><small>${hn(1)?r2(hn(1),hn(0))+' zbiorów':'dodaj krzaki'}</small></div>
     <div class="tile w"><span>Jeden zbiór wszystkich stołów</span><b>${rng(...hv,money)}</b></div>`;
 }
-function renderAll(){renderRar();renderRooms();renderBoosts();renderSide();tick();RR.hooks.forEach(f=>{try{f('render')}catch(e){console.error(e)}})}
-/* API dla widoku 3D (grow3d.js) */
-const RR=window.RR={hooks:[],icons:null,S:()=>S,renderAll:()=>renderAll(),tick:()=>tick(),growMin,tableHTML,fmtDur,esc,
-  pot(rid,tid,j){const r=S.rooms.find(x=>x.id===rid),t=r&&r.tables.find(x=>x.id===tid);if(!t)return;const was=t.slots[j];t.slots[j]=was===S.brush?'':S.brush;save();renderAll()},
-  addTable(rid){const r=S.rooms.find(x=>x.id===rid);if(r&&r.tables.length<6){r.tables.push(newTable());save();renderAll()}},
-  setRoom(id){S.curRoom=id;save();renderAll()},
-  harvestAll(rid){const r=S.rooms.find(x=>x.id===rid);if(!r)return;const n=Date.now();r.tables.forEach(x=>{if(x.slots.some(Boolean))x.start=n});save();renderAll()}};
+function renderAll(){renderRar();renderRooms();renderBoosts();renderSide();tick()}
 
 function benchMin(b){if(b.manual!=null&&b.manual!=='')return +b.manual;const c=CARGO.find(c=>c.k===b.type)||CARGO[0];
   if(c.k==='custom')return +b.custom||30;return c.m*(1-c.t.reduce((s,k)=>s+(b.tools[k]?TOOLS[k].p:0),0))}
@@ -524,7 +435,7 @@ document.addEventListener('change',e=>{
   save();if(act!=='bname')renderBenches();
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.a==='fixMin')e.target.closest('.fix').querySelector('[data-a=fix]').click()});
-$('addRoom').onclick=()=>{const r=newRoom(S.rooms.length+1);S.rooms.push(r);S.curRoom=r.id;save();renderAll()};
+$('addRoom').onclick=()=>{S.rooms.push(newRoom(S.rooms.length+1));save();renderAll()};
 $('addBench').onclick=()=>{S.benches.push({id:uid(),name:'Bench '+(S.benches.length+1),type:'crate',tools:{},manual:null,custom:null,start:null,dur:0});save();renderBenches()};
 $('bagsMode').value=S.bagsMode;$('hoursDay').value=S.hoursDay;$('incResearch').checked=S.incResearch;
 $('bagsMode').onchange=e=>{S.bagsMode=e.target.value;save();renderAll()};
@@ -537,11 +448,6 @@ addEventListener('storage',e=>{if(e.key===KEY){try{S=JSON.parse(e.newValue)}catc
 renderAll();renderBenches();
 setInterval(tick,1000);
 }
-</script>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module">
-// Widok 3D. Gdy WebGL albo CDN nie działa, zostaje widok kart stołów.
-import('./grow3d.js').catch(e=>{console.warn('3D niedostępne:',e);document.body.classList.remove('has3d');document.getElementById('stage').hidden=true});
 </script>
 </body>
 </html>
