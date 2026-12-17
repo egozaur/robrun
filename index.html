@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<script src="/auth.js"></script>
+<meta name="theme-color" content="#211f1c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="PL3Y">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rob Run · PL3Y</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,700;1,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#211f1c;--p1:#2c2925;--p2:#35312c;--line:#48423b;--ink:#f6f1ea;--mute:#b6ada1;--gold:#ffcd4a;--green:#5ee68e;--u:#5ee68e;--e:#c98bff;--l:#ffcd4a;--red:#ff8a80}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;margin:0;line-height:1}
+h1{font-style:italic;font-weight:800;font-size:clamp(30px,4vw,40px)}
+h2{font-weight:700;font-size:26px;color:#e3dbd0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h2 small{font:400 17px Inter,sans-serif;text-transform:none;color:var(--mute)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:14px;padding:16px 0 14px;flex-wrap:wrap}
+.logo{width:46px;height:46px;flex:none}
+.hd p{margin:4px 0 0;color:var(--mute)}
+.big{margin-left:auto;text-align:right}
+.big b{display:block;font:700 30px/1 Inter,sans-serif;color:var(--gold)}
+.big span{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+nav{display:flex;gap:6px}
+nav a{padding:10px 16px 11px;color:var(--mute);text-decoration:none;font:italic 700 21px "Barlow Condensed",sans-serif;text-transform:uppercase;border-bottom:3px solid transparent}
+nav a.lobby{font:600 14px Inter,sans-serif;text-transform:none;align-self:center;margin-right:8px;padding:6px 10px;border:1px solid var(--line);border-radius:8px}
+nav a.on{color:var(--ink);border-color:var(--gold)}
+nav a .n{display:inline-block;margin-left:6px;background:var(--green);color:#10301c;border-radius:99px;font:700 12px Inter;padding:2px 7px;vertical-align:3px}
+main{padding:22px 0 60px}
+.view[hidden]{display:none}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:22px;align-items:start}
+@media(max-width:980px){.cols{grid-template-columns:minmax(0,1fr)}}
+.side{display:grid;gap:10px;position:sticky;top:12px}
+@media(max-width:980px){.side{position:static;order:-1}}
+.sec{display:flex;align-items:center;gap:12px;margin:26px 0 12px;flex-wrap:wrap}
+.sec.first{margin-top:0}
+.sec .grow{flex:1}
+.rar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.rar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rc{border-radius:12px;border:1px solid var(--line);background:var(--p1);padding:12px 8px 10px;text-align:center;display:grid;justify-items:center;gap:2px;position:relative}
+.rc svg{width:64px;height:64px}
+.rc b{font-weight:700;font-size:15px}
+.rc span{font-size:13px;color:var(--mute)}
+.rc .cnt{margin-top:6px;background:#00000040;border-radius:8px;padding:3px 12px;font-weight:700;color:var(--ink);font-size:14px}
+.rc.u{border-color:#5ee68e88;background:linear-gradient(180deg,#2c2925 0%,#25563a 140%)}.rc.u b{color:var(--u)}
+.rc.e{border-color:#c98bff88;background:linear-gradient(180deg,#2c2925 0%,#55357a 140%)}.rc.e b{color:var(--e)}
+.rc.l{border-color:#ffcd4a88;background:linear-gradient(180deg,#2c2925 0%,#6b5418 140%)}.rc.l b{color:var(--l)}
+.rc.x b{color:var(--mute)}
+.rc.sel{outline:3px solid var(--ink);outline-offset:-1px;box-shadow:0 0 0 6px #ffffff14}
+.rc.sel::after{content:"pędzel";position:absolute;top:6px;right:8px;font-size:11px;font-weight:700;background:var(--ink);color:#211f1c;border-radius:99px;padding:1px 7px}
+.hint{color:var(--mute);font-size:13px;margin:8px 0 0}
+.step{display:inline-flex;align-items:center;background:var(--p2);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.step button{background:none;border:0;width:44px;height:44px;font-size:20px;color:var(--ink)}
+.step button:hover{background:#ffffff12}
+.step button:disabled{opacity:.35;cursor:default}
+.step b{min-width:34px;text-align:center;font-size:18px}
+.btn{background:var(--p2);border:1px solid var(--line);border-radius:10px;padding:9px 14px;min-height:42px;font-weight:600}
+.btn:hover{border-color:var(--gold)}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#2a2000}
+.btn.green{background:var(--green);border-color:var(--green);color:#0f2e1a}
+.btn.sm{min-height:34px;padding:5px 10px;font-size:13px}
+.btn.del{color:var(--red)}
+.room{margin-bottom:22px}
+.rhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px}
+.rhead input{font:italic 700 22px "Barlow Condensed",sans-serif;text-transform:uppercase;background:transparent;border:1px solid transparent;border-radius:8px;padding:4px 8px;color:var(--ink);width:min(240px,100%)}
+.rhead input:hover{border-color:var(--line)}
+.rhead .sp{flex:1}
+.rstat{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--mute);margin:-4px 0 10px 8px}
+.rstat b{color:var(--ink)}
+.tables{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr));gap:14px}
+.tb{background:#3a2f24;border:1px solid #5a4936;border-radius:12px;padding:8px;display:grid;gap:8px}
+.tb.ready{border-color:var(--green);box-shadow:0 0 0 2px #5ee68e66,0 0 26px #5ee68e33}
+.pots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pot{aspect-ratio:1/0.92;border-radius:9px;border:1.5px dashed #6d5a45;background:#2a2119;display:grid;place-items:center;padding:0}
+.pot:hover{border-color:var(--ink)}
+.pot svg{width:78%;height:88%}
+.pot.u{border:1.5px solid var(--u);background:radial-gradient(circle at 50% 60%,#2f7a4b,#1f4a30)}
+.pot.e{border:1.5px solid var(--e);background:radial-gradient(circle at 50% 60%,#6b3f9c,#3d2560)}
+.pot.l{border:1.5px solid var(--l);background:radial-gradient(circle at 50% 60%,#8c6a18,#4d3a0c)}
+.tbar{display:flex;align-items:center;gap:6px;border-top:1px solid #5a4936;padding-top:8px}
+.bst{width:40px;height:40px;border-radius:9px;border:1px solid #5a4936;background:#2a2119;color:#8a7660;display:grid;place-items:center;padding:0}
+.bst svg{width:24px;height:24px}
+.bst.on{background:#ffcd4a22;border-color:var(--gold);color:var(--gold)}
+.tbar .gt{margin-left:auto;font:600 14px "JetBrains Mono",monospace;color:#e6dccd}
+.tname{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#d8cbb8;padding:0 2px}
+.tname b{font:italic 700 18px "Barlow Condensed",sans-serif;text-transform:uppercase;color:var(--ink)}
+.tname .x{background:none;border:0;color:#a8957f;font-size:13px;padding:4px 6px}
+.tname .x:hover{color:var(--ink)}
+.tmr{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;background:#2a2119;border-radius:9px;padding:8px}
+.ring{width:52px;height:52px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .tr{stroke:#4a3c2e}.ring .pr{stroke:var(--gold);transition:stroke-dashoffset .5s linear}
+.ready .ring .pr{stroke:var(--green)}
+.clk{font:700 22px/1 Inter,sans-serif}
+.clk small{display:block;font:500 12px Inter;color:var(--mute);margin-top:4px}
+.ready .clk{color:var(--green)}
+.idle .clk{color:var(--mute);font-size:16px}
+.fix{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);flex-wrap:wrap;padding:0 2px}
+.fix input{width:58px;background:#2a2119;border:1px solid #5a4936;border-radius:7px;padding:4px 6px;font-size:16px;min-height:32px}
+.fix button{background:none;border:1px solid #5a4936;border-radius:7px;padding:4px 8px;font-size:12px;color:#d8cbb8;min-height:32px}
+.addt{border:1.5px dashed var(--line);border-radius:12px;background:none;color:var(--mute);min-height:120px;font-weight:600}
+.addt:hover{color:var(--ink);border-color:var(--ink)}
+.boosts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bc{background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:14px 8px;display:grid;justify-items:center;gap:2px;text-align:center}
+.bc svg{width:40px;height:40px;color:#9c9184}
+.bc b{font-size:15px}
+.bc span{font-size:13px;color:var(--mute)}
+.bc em{font-style:normal;font-size:12px;color:var(--mute);margin-top:4px}
+.bc.on{border-color:var(--gold);background:linear-gradient(180deg,#2c2925,#4a3c14)}
+.bc.on svg{color:var(--gold)}
+.bc.some{border-color:#ffcd4a66}
+.flow{background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:auto auto auto auto auto auto minmax(0,1fr);align-items:center;gap:6px;text-align:center}
+.flow .st{display:grid;justify-items:center;font-size:12px;color:var(--mute)}
+.flow .st svg{width:42px;height:42px}
+.flow .st b{color:var(--ink);font-size:13px}
+.flow .ar{font-size:11px;color:var(--mute);display:grid;justify-items:center}
+.flow .ar i{display:block;width:34px;height:1px;background:var(--mute);position:relative;margin-top:3px}
+.flow .ar i::after{content:"";position:absolute;right:-1px;top:-3px;border:3.5px solid transparent;border-left:5px solid var(--mute)}
+.flow .res b{display:block;color:var(--gold);font-size:18px;font-weight:700}
+@media(max-width:560px){.flow{grid-template-columns:1fr auto 1fr;row-gap:12px}}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.tile span{font-size:13px;color:var(--mute)}
+.tile b{display:block;font-size:22px;font-weight:700;margin:2px 0}
+.tile small{color:var(--mute);font-size:12px}
+.tile.g{border-color:#ffcd4a88;background:linear-gradient(180deg,#2c2925,#40351a)}.tile.g b{color:var(--gold)}
+.tile.w{grid-column:1/-1;border-color:#5ee68e77;background:linear-gradient(180deg,#2c2925,#1f3f2b)}.tile.w b{color:var(--green);font-size:28px}
+details{background:var(--p1);border:1px solid var(--line);border-radius:12px}
+summary{padding:12px 14px;cursor:pointer;font-weight:500}
+.fine{display:grid;gap:12px;padding:0 14px 14px;font-size:14px;color:var(--mute)}
+.fine label{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fine select,.fine input[type=number]{background:var(--p2);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:16px;min-height:38px}
+.fine input[type=number]{width:80px}
+.fine input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold)}
+.readyl{background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;color:var(--mute)}
+.readyl b{color:var(--green)}
+.note{font-size:13px;color:var(--mute);margin-top:22px;max-width:85ch}
+.note a{color:var(--gold)}
+.benches{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.bench{background:var(--p1);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:10px}
+.bench.ready{border-color:var(--green);box-shadow:0 0 0 2px #5ee68e66,0 0 26px #5ee68e33}
+.btop{display:flex;align-items:center;gap:10px}
+.btop svg{width:44px;height:44px;flex:none}
+.btop input{flex:1;font:italic 700 20px "Barlow Condensed",sans-serif;text-transform:uppercase;background:transparent;border:1px solid transparent;border-radius:8px;padding:4px 6px}
+.btop input:hover{border-color:var(--line)}
+.bench select{width:100%;background:var(--p2);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:16px;min-height:42px}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tool{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--p2);border-radius:9px;padding:6px 10px;font-size:13px;min-height:38px}
+.tool.on{border-color:var(--gold);color:var(--gold);background:#ffcd4a1a}
+.bench .tmr{background:var(--p2)}
+.bench .fix input{background:var(--p2);border-color:var(--line)}
+.empty{color:var(--mute);padding:30px;text-align:center;border:1.5px dashed var(--line);border-radius:12px}
+@keyframes pulse{50%{opacity:.6}}
+.ready .clk{animation:pulse 1.6s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.ready .clk{animation:none}.ring .pr{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="hd">
+      <span id="logo"></span>
+      <div>
+        <h1 id="ttl">Grow room</h1>
+        <p id="sub">Posadź krzak raz. Odrasta po każdym zbiorze.</p>
+      </div>
+      <div class="big"><b id="topHour">$0</b><span>na godzinę</span></div>
+    </div>
+    <nav>
+      <a href="/" class="lobby">← PL3Y</a>
+      <a href="#uprawy" id="tab-uprawy">Uprawy</a>
+      <a href="#cargo" id="tab-cargo">Cargo benche</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="view" id="v-uprawy">
+    <div class="cols">
+      <div>
+        <div class="sec first"><h2>Twoje krzaki <small>wybierz i klikaj doniczki</small></h2></div>
+        <div class="rar" id="rar"></div>
+        <p class="hint">Wybrana rzadkość to pędzel. Klik w doniczkę sadzi ten krzak, klik w taki sam krzak opróżnia doniczkę.</p>
+        <div id="rooms"></div>
+        <button class="btn" id="addRoom">+ Dodaj grow room</button>
+        <div class="sec"><h2>Na każdy stół <small>albo ikonami pod jednym stołem</small></h2></div>
+        <div class="boosts" id="boosts"></div>
+      </div>
+      <aside class="side">
+        <div class="flow" id="flow"></div>
+        <div class="tiles" id="tiles"></div>
+        <div class="readyl" id="readyl"></div>
+        <details>
+          <summary>Dokładne ustawienia</summary>
+          <div class="fine">
+            <label>Worki na krzak
+              <select id="bagsMode">
+                <option value="range">2–4 (zakres)</option>
+                <option value="3">średnio 3</option>
+                <option value="2">min 2</option>
+                <option value="4">max 4</option>
+              </select></label>
+            <label>Godzin zbiorów na dobę <input type="number" id="hoursDay" min="1" max="24" step="1" value="24"></label>
+            <label>Wliczaj research do kosztu <input type="checkbox" id="incResearch" checked></label>
+          </div>
+        </details>
+      </aside>
+    </div>
+    <p class="note">Czas wzrostu to 60 min dla każdej rzadkości. Boostery sumują się: 60 × (1 − suma). Wiatrak +12%, pompa wody +14%, lampa UV +24%, wszystkie trzy dają 30 min (zmierzone w grze, inne kombinacje wyliczone z tej reguły). Ceny worków bez bonusów sprzedaży: zielony $4k, fioletowy $6k, złoty $8k, krzak daje 2–4 worki. Koszty: grow room $100k + $150k research, stół $40k + $30k research, wiatrak $25k + $100k research, pompa $70k + $200k, UV $250k + $500k. Dane: <a href="https://robruncompanion.com/calculators/grow-room/">robruncompanion.com</a>.</p>
+  </section>
+
+  <section class="view" id="v-cargo" hidden>
+    <div class="sec first"><h2 class="grow">Cargo benche</h2><button class="btn gold" id="addBench">+ Dodaj bench</button></div>
+    <div class="benches" id="benches"></div>
+    <p class="note">Czasy bazowe: skrzynia, pudło, walizka, Valuable Cargo 30 min (Locksmith Tools +20%, Cargo Saw +20%); Portable i Expensive Safe 60 min; Collection Crate 15 min; Golden Statue, krzak, odczynniki, koncentrat 5 min; przepakowanie kontrabandy 30 min (Label Printer +15%, Legendary Label Printer +25%). Narzędzia skracają czas jak boostery: czas × (1 − suma). Bonusu Plasma Cuttera nikt nie opublikował, wtedy wpisz czas ręcznie. Dane: <a href="https://robruncompanion.com/timers/">robruncompanion.com/timers</a>.</p>
+  </section>
+</main>
+
+<script>
+{
+const PRICE={u:4000,e:6000,l:8000};
+const RN={u:'Uncommon',e:'Epic',l:'Legendary','':'Pusta'};
+const RC={u:['#3fbf6a','#7af0a4','#1f6e3c'],e:['#a463e8','#d9adff','#5e2f99'],l:['#e8b22a','#ffe08a','#8f6a10']};
+const BOOST=[
+  {k:'fan',n:'Wiatrak',p:.12,cost:25000,res:100000},
+  {k:'pump',n:'Pompa wody',p:.14,cost:70000,res:200000},
+  {k:'uv',n:'Lampa UV',p:.24,cost:250000,res:500000}];
+const ROOM_COST=100000,ROOM_RES=150000,TBL_COST=40000,TBL_RES=30000,BASE=60;
+const TOOLS={lock:{n:'Locksmith Tools',p:.20},saw:{n:'Cargo Saw',p:.20},label:{n:'Label Printer',p:.15},llabel:{n:'Legendary Label Printer',p:.25}};
+const CARGO=[
+  {k:'crate',n:'Skrzynia / pudło / walizka / Valuable Cargo',m:30,t:['lock','saw']},
+  {k:'safe',n:'Portable Safe / Expensive Safe',m:60,t:[]},
+  {k:'coll',n:'Collection Crate',m:15,t:[]},
+  {k:'small',n:'Golden Statue / krzak / odczynniki / koncentrat',m:5,t:[]},
+  {k:'contra',n:'Przepakowanie kontrabandy',m:30,t:['label','llabel']},
+  {k:'custom',n:'Własny czas',m:30,t:[]}];
+
+const bush=(r,mature,cls='')=>{const [a,b,c]=RC[r]||['#6b5a48','#8a7660','#4a3c2e'];return `<svg ${cls?'class="'+cls+'"':''} viewBox="0 0 64 64" aria-hidden="true">
+<path d="M19 40h26l-3 19a3 3 0 0 1-3 2.5H25a3 3 0 0 1-3-2.5z" fill="#b89a74"/><path d="M19 40h26l-.6 4H19.6z" fill="#8f7454"/><path d="M24 47q8 3 16 0" stroke="#9c7f5c" stroke-width="1.5" fill="none"/>
+<g fill="${c}"><path d="M32 41 18 30c6-1 10 1 14 6z"/><path d="M32 41l14-11c-6-1-10 1-14 6z"/></g>
+<g fill="${a}"><path d="M32 40C26 30 25 19 32 8c7 11 6 22 0 32z"/><path d="M31 40C21 37 14 29 12 19c10 2 17 9 19 21z"/><path d="M33 40c10-3 17-11 19-21-10 2-17 9-19 21z"/></g>
+<g fill="${b}" opacity=".85"><path d="M32 36c-3-7-3-15 0-23 3 8 3 16 0 23z"/><path d="M29 37c-6-3-10-8-12-14 6 2 10 7 12 14z"/><path d="M35 37c6-3 10-8 12-14-6 2-10 7-12 14z"/></g>
+${mature?`<g fill="${b}"><circle cx="24" cy="24" r="2.4"/><circle cx="40" cy="22" r="2.4"/><circle cx="32" cy="16" r="2.4"/></g>`:''}</svg>`};
+const IC={
+fan:`<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M15 20h2l2 9h-6z"/><circle cx="16" cy="13" r="10" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="13" r="2"/><path d="M16 11c-1-4 0-7 2.5-7.3 2 0 2.2 2.6.7 4.2zM17.8 14.2c3 1.6 4.4 4.3 2.8 6.2-1.4 1.4-3.4-.2-3.2-2.4zM14.2 14.2c-2.8 2-6 2-6.8-.3-.4-2 2-3 3.9-2z"/></svg>`,
+pump:`<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><rect x="3" y="12" width="17" height="12" rx="5"/><rect x="20" y="15" width="6" height="6" rx="1.5"/><rect x="8" y="7" width="8" height="5" rx="1.5"/><path d="M11.5 24v4" stroke="currentColor" stroke-width="2"/><path d="M27 5c1.8 2.4 3 4 3 5.4a3 3 0 0 1-6 0c0-1.4 1.2-3 3-5.4z"/></svg>`,
+uv:`<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><rect x="4" y="5" width="24" height="7" rx="2"/><path d="M15 2h2v3h-2z"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 16l-2 6M16 16v7M23 16l2 6M12.5 16l-1 4M19.5 16l1 4"/></g></svg>`,
+bag:`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 18l4-6h28l4 6v34a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="#d7e2e6" opacity=".9"/><path d="M14 18h36v4H14z" fill="#9fb3bb"/><ellipse cx="32" cy="40" rx="12" ry="9" fill="#4fbf6e"/><g fill="#7ef0a0"><circle cx="27" cy="38" r="3"/><circle cx="36" cy="42" r="3"/><circle cx="33" cy="35" r="2.5"/></g><path d="M18 26l4 26" stroke="#fff" stroke-width="2" opacity=".6"/></svg>`,
+crate:`<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="16" width="48" height="38" rx="3" fill="#b07a42"/><path d="M8 26h48M8 44h48" stroke="#6e4723" stroke-width="3"/><path d="M12 18l40 34M52 18 12 52" stroke="#d29b5e" stroke-width="3"/><rect x="26" y="10" width="12" height="8" rx="2" fill="#ffcd4a"/></svg>`};
+
+const KEY='robrun-tool-v1';
+const uid=()=>Math.random().toString(36).slice(2,9);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const newTable=()=>({id:uid(),slots:['','','','','',''],fan:false,pump:false,uv:false,start:null});
+const newRoom=n=>({id:uid(),name:'Grow room '+n,tables:[newTable()]});
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.rooms)S={rooms:[newRoom(1)],benches:[],bagsMode:'range',hoursDay:24,incResearch:true};
+if(S.brush==null)S.brush='u';if(!S.benches)S.benches=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const money=v=>'$'+Math.round(v).toLocaleString('en-US');
+const short=v=>{const a=Math.abs(v);return a>=1e6?'$'+(v/1e6).toFixed(2).replace(/\.?0+$/,'')+'M':a>=1e4?'$'+Math.round(v/1e3)+'k':money(v)};
+const rng=(a,b,f=money)=>a===b?f(a):f(a)+' – '+f(b);
+const bagsMM=()=>S.bagsMode==='range'?[2,4]:[+S.bagsMode,+S.bagsMode];
+const growMin=t=>BASE*(1-BOOST.reduce((s,b)=>s+(t[b.k]?b.p:0),0));
+const fmtDur=ms=>{let s=Math.max(0,Math.ceil(ms/1000));const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')};
+const fmtMin=m=>{const mm=Math.floor(m),ss=Math.round((m-mm)*60);return ss?mm+' min '+ss+' s':mm+' min'};
+const fmtH=m=>(Math.round(m/60*100)/100).toFixed(2).replace(/0$/,'').replace('.',',')+' h';
+const clockAt=ts=>new Date(ts).toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});
+const allT=()=>S.rooms.flatMap(r=>r.tables);
+
+function tStats(t){const [bn,bx]=bagsMM();const per=t.slots.reduce((s,r)=>s+(r?PRICE[r]:0),0);const ph=60/growMin(t),pd=ph*S.hoursDay;
+  return {bushes:t.slots.filter(Boolean).length,harv:[per*bn,per*bx],hour:[per*bn*ph,per*bx*ph],day:[per*bn*pd,per*bx*pd]}}
+function cost(){let c=0;const used={};let n=0;
+  S.rooms.forEach(r=>{c+=ROOM_COST;r.tables.forEach(t=>{n++;c+=TBL_COST;BOOST.forEach(b=>{if(t[b.k]){c+=b.cost;used[b.k]=1}})})});
+  if(S.incResearch){if(S.rooms.length)c+=ROOM_RES;if(n)c+=TBL_RES;BOOST.forEach(b=>{if(used[b.k])c+=b.res})}return c}
+
+function renderRar(){
+  const cnt={u:0,e:0,l:0};allT().forEach(t=>t.slots.forEach(s=>{if(s)cnt[s]++}));
+  $('rar').innerHTML=['u','e','l'].map(r=>`<button class="rc ${r} ${S.brush===r?'sel':''}" data-a="brush" data-v="${r}" aria-pressed="${S.brush===r}">${bush(r,1)}<b>${RN[r]}</b><span>${short(PRICE[r])} za worek</span><span class="cnt">${cnt[r]}</span></button>`).join('')+
+   `<button class="rc x ${S.brush===''?'sel':''}" data-a="brush" data-v="" aria-pressed="${S.brush===''}">${bush('',0)}<b>Pusta</b><span>wyrywa krzak</span><span class="cnt">${allT().length*6-cnt.u-cnt.e-cnt.l}</span></button>`;
+}
+const ring=`<div class="ring"><svg viewBox="0 0 52 52"><circle class="tr" cx="26" cy="26" r="21" fill="none" stroke-width="6"/><circle class="pr" cx="26" cy="26" r="21" fill="none" stroke-width="6" stroke-linecap="round" stroke-dasharray="131.95" stroke-dashoffset="131.95" data-prog/></svg></div>`;
+function tableHTML(t,i,r){
+  return `<div class="tb" data-t="${t.id}" data-r="${r.id}">
+    <div class="tname"><b>Stół ${i+1}</b><span><button class="x" data-a="dupT">kopiuj</button><button class="x" data-a="delT">usuń</button></span></div>
+    <div class="pots">${t.slots.map((s,j)=>`<button class="pot ${s}" data-a="pot" data-j="${j}" aria-label="Doniczka ${j+1}: ${RN[s]}" title="${RN[s]}">${s?bush(s,1):''}</button>`).join('')}</div>
+    <div class="tbar">${BOOST.map(b=>`<button class="bst ${t[b.k]?'on':''}" data-a="boost" data-k="${b.k}" aria-pressed="${!!t[b.k]}" title="${b.n} +${Math.round(b.p*100)}%" aria-label="${b.n}">${IC[b.k]}</button>`).join('')}<span class="gt">${fmtH(growMin(t))}</span></div>
+    <div class="tmr">${ring}<div class="clk" data-clock></div><button class="btn green sm" data-a="harvest">Zebrane</button></div>
+    <div class="fix">Zostało <input type="number" min="0" max="60" step="1" data-a="fixMin" aria-label="Minuty do końca"> min <button data-a="fix">ustaw</button><button data-a="stop">stop</button></div>
+  </div>`}
+function renderRooms(){
+  $('rooms').innerHTML=S.rooms.map(r=>{
+    let h=[0,0],d=[0,0],b=0;r.tables.forEach(t=>{const s=tStats(t);b+=s.bushes;for(const k of[0,1]){h[k]+=s.hour[k];d[k]+=s.day[k]}});
+    return `<div class="room" data-r="${r.id}">
+      <div class="sec"><h2>Grow tables</h2></div>
+      <div class="rhead"><input type="text" id="rn-${r.id}" data-a="rname" value="${esc(r.name)}" aria-label="Nazwa grow roomu"><span class="sp"></span>
+        <button class="btn sm" data-a="harvestAll">Zebrane wszystkie</button>
+        <span class="step"><button data-a="minusT" aria-label="Usuń ostatni stół" ${r.tables.length?'':'disabled'}>−</button><b>${r.tables.length}</b><button data-a="addT" aria-label="Dodaj stół" ${r.tables.length>=6?'disabled':''}>+</button></span>
+        <button class="btn sm del" data-a="delR">Usuń room</button></div>
+      <div class="rstat"><span>Na godz. <b>${rng(...h,short)}</b></span><span>Na dobę <b>${rng(...d,short)}</b></span><span>${r.tables.length*6-b} pustych doniczek</span></div>
+      <div class="tables">${r.tables.map((t,i)=>tableHTML(t,i,r)).join('')}${r.tables.length<6?'<button class="addt" data-a="addT">+ Dodaj stół<br><small>'+r.tables.length+'/6 w roomie</small></button>':''}</div>
+    </div>`}).join('')||'<div class="empty" style="margin:20px 0">Brak grow roomów.</div>';
+}
+function renderBoosts(){
+  const ts=allT();
+  $('boosts').innerHTML=BOOST.map(b=>{const n=ts.filter(t=>t[b.k]).length,all=ts.length>0&&n===ts.length;
+    return `<button class="bc ${all?'on':n?'some':''}" data-a="boostAll" data-k="${b.k}" aria-pressed="${all}">${IC[b.k]}<b>${b.n}</b><span>+${Math.round(b.p*100)}% szybkości</span><em>${short(b.cost)} / stół · ${n}/${ts.length}</em></button>`}).join('');
+}
+function renderSide(){
+  const ts=allT();let h=[0,0],d=[0,0],hv=[0,0],b=0;
+  ts.forEach(t=>{const s=tStats(t);b+=s.bushes;for(const k of[0,1]){h[k]+=s.hour[k];d[k]+=s.day[k];hv[k]+=s.harv[k]}});
+  const wb=ts.filter(t=>t.slots.some(Boolean));
+  const avgG=wb.length?wb.reduce((s,t)=>s+growMin(t),0)/wb.length:60;
+  const [bn,bx]=bagsMM(),c=cost();
+  const pb=k=>d[k]>0?c/d[k]:Infinity;
+  const pbt=k=>{const v=pb(k);if(!isFinite(v))return'–';return v*24<48?(v*24).toFixed(1).replace('.',',')+' h':v.toFixed(1).replace('.',',')+' dni'};
+  const hn=k=>{const v=pb(k);return isFinite(v)?Math.ceil(v*24*60/avgG):0};
+  const r2=(a,b)=>a===b?a:a+'–'+b;
+  $('topHour').textContent=rng(...h,short);
+  $('flow').innerHTML=`<div class="st">${bush('u',0)}<b>${b} krzaków</b>rośnie</div>
+    <div class="ar">${fmtH(avgG)}<i></i></div>
+    <div class="st">${bush('u',1)}<b>Dojrzałe</b>zbiór w 5 s</div>
+    <div class="ar">×${r2(bn,bx)} worki<i></i></div>
+    <div class="st">${IC.bag}<b>${r2(b*bn,b*bx)} worków</b>do Fence</div>
+    <div class="ar">sprzedaż<i></i></div>
+    <div class="res"><b>${rng(...hv,short)}</b><span style="font-size:12px;color:var(--mute)">za zbiór</span></div>`;
+  $('tiles').innerHTML=`
+    <div class="tile g"><span>Na godzinę, gdy pilnujesz</span><b>${rng(...h,short)}</b><small>${ts.length} stołów, ${b} krzaków</small></div>
+    <div class="tile"><span>Na dobę</span><b>${rng(...d,short)}</b><small>do ${Math.floor(S.hoursDay*60/avgG)} zbiorów na stół (${S.hoursDay} h)</small></div>
+    <div class="tile"><span>Koszt sprzętu</span><b>${money(c)}</b><small>${S.incResearch?'z researchem':'bez researchu'}</small></div>
+    <div class="tile"><span>Zwrot po</span><b>${pb(0)===pb(1)?pbt(0):pbt(1)+' – '+pbt(0)}</b><small>${hn(1)?r2(hn(1),hn(0))+' zbiorów':'dodaj krzaki'}</small></div>
+    <div class="tile w"><span>Jeden zbiór wszystkich stołów</span><b>${rng(...hv,money)}</b></div>`;
+}
+function renderAll(){renderRar();renderRooms();renderBoosts();renderSide();tick()}
+
+function benchMin(b){if(b.manual!=null&&b.manual!=='')return +b.manual;const c=CARGO.find(c=>c.k===b.type)||CARGO[0];
+  if(c.k==='custom')return +b.custom||30;return c.m*(1-c.t.reduce((s,k)=>s+(b.tools[k]?TOOLS[k].p:0),0))}
+const num=v=>(Math.round(v*10)/10+'').replace('.',',');
+function renderBenches(){
+  $('benches').innerHTML=S.benches.map(b=>{const c=CARGO.find(c=>c.k===b.type)||CARGO[0];const cu=c.k==='custom';
+    return `<div class="bench" data-b="${b.id}">
+      <div class="btop">${IC.crate}<input type="text" id="bn-${b.id}" data-a="bname" value="${esc(b.name)}" aria-label="Nazwa benchu"><button class="btn sm del" data-a="delB">Usuń</button></div>
+      <select id="bt-${b.id}" data-a="btype" aria-label="Rodzaj cargo">${CARGO.map(x=>`<option value="${x.k}" ${x.k===b.type?'selected':''}>${x.n}${x.k!=='custom'?' · '+x.m+' min':''}</option>`).join('')}</select>
+      ${c.t.length?`<div class="tools">${c.t.map(k=>`<button class="tool ${b.tools[k]?'on':''}" data-a="tool" data-k="${k}" aria-pressed="${!!b.tools[k]}">${b.tools[k]?'✓':'+'} ${TOOLS[k].n} +${Math.round(TOOLS[k].p*100)}%</button>`).join('')}</div>`:''}
+      <div class="fix">${cu?'Czas':'Ręcznie'} <input type="number" min="0" step="0.5" id="bm-${b.id}" data-a="manual" value="${cu?(b.custom??''):(b.manual??'')}" placeholder="${num(benchMin({...b,manual:null}))}" aria-label="Czas w minutach"> min · otwieranie <b style="color:var(--ink)">${fmtMin(benchMin(b))}</b></div>
+      <div class="tmr">${ring}<div class="clk" data-clock></div>
+        <span style="display:grid;gap:4px"><button class="btn gold sm" data-a="startB">${b.start?'Od nowa':'Start'}</button>${b.start?'<button class="btn sm" data-a="stopB">Wyczyść</button>':''}</span></div>
+    </div>`}).join('')||'<div class="empty">Brak benchy. Dodaj bench i kliknij Start, gdy wrzucisz cargo.</div>';
+  tick();
+}
+
+const setProg=(el,f)=>{el.style.strokeDashoffset=131.95*(1-Math.max(0,Math.min(1,f)))};
+function tick(){
+  const now=Date.now(),rd=[];
+  document.querySelectorAll('.tb').forEach(el=>{
+    const r=S.rooms.find(x=>x.id===el.dataset.r),t=r&&r.tables.find(x=>x.id===el.dataset.t);if(!t)return;
+    const dur=growMin(t)*60000,clk=el.querySelector('[data-clock]'),pr=el.querySelector('[data-prog]');
+    el.classList.remove('ready','idle');
+    if(!t.slots.some(Boolean)){el.classList.add('idle');clk.innerHTML='Pusty stół<small>posadź krzaki</small>';setProg(pr,0);return}
+    if(!t.start){el.classList.add('idle');clk.innerHTML='Nie liczy<small>kliknij Zebrane po zbiorze</small>';setProg(pr,0);return}
+    const left=t.start+dur-now;
+    if(left<=0){el.classList.add('ready');clk.innerHTML='GOTOWE<small>czeka '+fmtDur(-left)+'</small>';setProg(pr,1);rd.push(esc(r.name)+', stół '+(r.tables.indexOf(t)+1))}
+    else{clk.innerHTML=fmtDur(left)+'<small>gotowe o '+clockAt(t.start+dur)+'</small>';setProg(pr,1-left/dur)}
+  });
+  let rb=0;
+  document.querySelectorAll('.bench').forEach(el=>{
+    const b=S.benches.find(x=>x.id===el.dataset.b);if(!b)return;
+    const clk=el.querySelector('[data-clock]'),pr=el.querySelector('[data-prog]');el.classList.remove('ready');
+    if(!b.start){clk.innerHTML='–<small>nie uruchomiony</small>';setProg(pr,0);return}
+    const left=b.start+b.dur-now;
+    if(left<=0){el.classList.add('ready');rb++;clk.innerHTML='GOTOWE<small>otwarte od '+fmtDur(-left)+'</small>';setProg(pr,1)}
+    else{clk.innerHTML=fmtDur(left)+'<small>gotowe o '+clockAt(b.start+b.dur)+'</small>';setProg(pr,1-left/b.dur)}
+  });
+  $('readyl').innerHTML=rd.length?'<b>Do zebrania:</b> '+rd.join(' · '):'Nic jeszcze nie czeka na zbiór.';
+  const tot=rd.length+rb;
+  document.title=(tot?'('+tot+' gotowe) ':'')+'Rob Run · PL3Y';
+  $('tab-uprawy').innerHTML='Uprawy'+(rd.length?'<span class="n">'+rd.length+'</span>':'');
+  $('tab-cargo').innerHTML='Cargo benche'+(rb?'<span class="n">'+rb+'</span>':'');
+}
+const reBoost=(x,k,v)=>{if(x.start){const f=Math.min(1,(Date.now()-x.start)/(growMin(x)*60000));x[k]=v;x.start=Date.now()-f*growMin(x)*60000}else x[k]=v};
+
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-a]');if(!a||a.tagName==='INPUT'||a.tagName==='SELECT')return;
+  const act=a.dataset.a,tEl=a.closest('.tb'),rEl=a.closest('.room'),bEl=a.closest('.bench');
+  const r=rEl&&S.rooms.find(x=>x.id===rEl.dataset.r),t=tEl&&r&&r.tables.find(x=>x.id===tEl.dataset.t),b=bEl&&S.benches.find(x=>x.id===bEl.dataset.b);
+  let full=true;
+  switch(act){
+    case 'brush':S.brush=a.dataset.v;break;
+    case 'pot':{const j=+a.dataset.j,was=t.slots[j];t.slots[j]=was===S.brush?'':S.brush;break}
+    case 'boost':reBoost(t,a.dataset.k,!t[a.dataset.k]);break;
+    case 'boostAll':{const k=a.dataset.k,ts=allT(),v=!ts.every(x=>x[k]);ts.forEach(x=>{if(x[k]!==v)reBoost(x,k,v)});break}
+    case 'harvest':t.start=Date.now();full=false;break;
+    case 'harvestAll':{const n=Date.now();r.tables.forEach(x=>{if(x.slots.some(Boolean))x.start=n});full=false;break}
+    case 'stop':t.start=null;full=false;break;
+    case 'fix':{const inp=tEl.querySelector('[data-a=fixMin]'),v=parseFloat(inp.value);if(isNaN(v))return;const g=growMin(t);t.start=Date.now()-(g-Math.min(v,g))*60000;inp.value='';full=false;break}
+    case 'addT':if(r.tables.length<6)r.tables.push(newTable());break;
+    case 'minusT':if(r.tables.length)r.tables.pop();break;
+    case 'dupT':{const c=JSON.parse(JSON.stringify(t));c.id=uid();c.start=null;
+      if(r.tables.length<6)r.tables.splice(r.tables.indexOf(t)+1,0,c);
+      else{let tr=S.rooms.find(x=>x.tables.length<6);if(!tr){tr=newRoom(S.rooms.length+1);tr.tables=[];S.rooms.push(tr)}tr.tables.push(c)}break}
+    case 'delT':r.tables=r.tables.filter(x=>x!==t);break;
+    case 'delR':if(!a.dataset.sure){a.dataset.sure=1;a.textContent='Na pewno?';setTimeout(()=>{a.dataset.sure='';a.textContent='Usuń room'},3000);return}S.rooms=S.rooms.filter(x=>x!==r);break;
+    case 'tool':b.tools[a.dataset.k]=!b.tools[a.dataset.k];save();renderBenches();return;
+    case 'delB':S.benches=S.benches.filter(x=>x!==b);save();renderBenches();return;
+    case 'startB':b.start=Date.now();b.dur=benchMin(b)*60000;save();renderBenches();return;
+    case 'stopB':b.start=null;save();renderBenches();return;
+    default:return;
+  }
+  save();full?renderAll():tick();
+});
+document.addEventListener('change',e=>{
+  const a=e.target,act=a.dataset.a;if(!act)return;
+  if(act==='rname'){const r=S.rooms.find(x=>x.id===a.closest('.room').dataset.r);r.name=a.value||'Grow room';save();tick();return}
+  const bEl=a.closest('.bench');if(!bEl)return;const b=S.benches.find(x=>x.id===bEl.dataset.b);
+  if(act==='bname')b.name=a.value;
+  if(act==='btype'){b.type=a.value;b.manual=null}
+  if(act==='manual'){const v=a.value===''?null:Math.max(0,parseFloat(a.value));if(b.type==='custom')b.custom=v;else b.manual=v}
+  save();if(act!=='bname')renderBenches();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.a==='fixMin')e.target.closest('.fix').querySelector('[data-a=fix]').click()});
+$('addRoom').onclick=()=>{S.rooms.push(newRoom(S.rooms.length+1));save();renderAll()};
+$('addBench').onclick=()=>{S.benches.push({id:uid(),name:'Bench '+(S.benches.length+1),type:'crate',tools:{},manual:null,custom:null,start:null,dur:0});save();renderBenches()};
+$('bagsMode').value=S.bagsMode;$('hoursDay').value=S.hoursDay;$('incResearch').checked=S.incResearch;
+$('bagsMode').onchange=e=>{S.bagsMode=e.target.value;save();renderAll()};
+$('hoursDay').oninput=e=>{S.hoursDay=Math.min(24,Math.max(1,+e.target.value||24));save();renderSide()};
+$('incResearch').onchange=e=>{S.incResearch=e.target.checked;save();renderSide()};
+$('logo').innerHTML=bush('l',1,'logo');
+function route(){const c=location.hash==='#cargo';$('v-uprawy').hidden=c;$('v-cargo').hidden=!c;$('tab-uprawy').classList.toggle('on',!c);$('tab-cargo').classList.toggle('on',c);$('ttl').textContent=c?'Cargo bench':'Grow room';$('sub').textContent=c?'Wrzuć cargo, kliknij Start i patrz, kiedy się otworzy.':'Posadź krzak raz. Odrasta po każdym zbiorze.'}
+addEventListener('hashchange',route);route();
+addEventListener('storage',e=>{if(e.key===KEY){try{S=JSON.parse(e.newValue)}catch(x){}renderAll();renderBenches()}});
+renderAll();renderBenches();
+setInterval(tick,1000);
+}
+</script>
+</body>
+</html>
